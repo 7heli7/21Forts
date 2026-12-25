@@ -1,0 +1,21 @@
+# Gradle и сборка
+.gradle/
+build/
+out/
+
+# Локальные данные запуска клиента и сервера
+run/
+runs/
+logs/
+*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# ОС
+.DS_Store
+Thumbs.db

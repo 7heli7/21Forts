@@ -1,0 +1,13 @@
+{
+  "itemGroup.twentyoneforts": "Example Mod Tab",
+  "block.twentyoneforts.example_block": "Example Block",
+  "item.twentyoneforts.example_item": "Example Item",
+
+  "twentyoneforts.configuration.title": "21Forts Configs",
+  "twentyoneforts.configuration.section.twentyoneforts.common.toml": "21Forts Configs",
+  "twentyoneforts.configuration.section.twentyoneforts.common.toml.title": "21Forts Configs",
+  "twentyoneforts.configuration.items": "Item List",
+  "twentyoneforts.configuration.logDirtBlock": "Log Dirt Block",
+  "twentyoneforts.configuration.magicNumberIntroduction": "Magic Number Text",
+  "twentyoneforts.configuration.magicNumber": "Magic Number"
+}
