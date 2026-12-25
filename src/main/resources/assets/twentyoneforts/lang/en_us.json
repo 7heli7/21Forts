@@ -3,9 +3,9 @@
   "block.twentyoneforts.example_block": "Example Block",
   "item.twentyoneforts.example_item": "Example Item",
 
-  "twentyoneforts.configuration.title": "21Forts Configs",
-  "twentyoneforts.configuration.section.twentyoneforts.common.toml": "21Forts Configs",
-  "twentyoneforts.configuration.section.twentyoneforts.common.toml.title": "21Forts Configs",
+  "twentyoneforts.configuration.title": "TwentyOneForts Configs",
+  "twentyoneforts.configuration.section.twentyoneforts.common.toml": "TwentyOneForts Configs",
+  "twentyoneforts.configuration.section.twentyoneforts.common.toml.title": "TwentyOneForts Configs",
   "twentyoneforts.configuration.items": "Item List",
   "twentyoneforts.configuration.logDirtBlock": "Log Dirt Block",
   "twentyoneforts.configuration.magicNumberIntroduction": "Magic Number Text",
