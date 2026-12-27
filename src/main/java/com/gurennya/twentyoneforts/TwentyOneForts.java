@@ -1,5 +1,6 @@
 package com.gurennya.twentyoneforts;
 
+import com.gurennya.twentyoneforts.server.economy.EconomyService;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import org.slf4j.Logger;
 
@@ -75,6 +76,7 @@ public class TwentyOneForts {
         RelationResolver.setProvider(new TownRelationProvider());
         ServerJobScheduler.installTownDisbandHook();
         WarEvents.installCasusBelliHook();
+        EconomyService.installWarBridge();
         modEventBus.addListener(this::commonSetup);
 
         // Register the Deferred Register to the mod event bus so blocks get registered

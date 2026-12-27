@@ -1,8 +1,6 @@
 package com.gurennya.twentyoneforts.server.command;
 
 import com.gurennya.twentyoneforts.TwentyOneForts;
-import com.gurennya.twentyoneforts.core.chunk.ChunkType;
-import com.gurennya.twentyoneforts.core.chunk.ChunkTypeRegistry;
 import com.gurennya.twentyoneforts.core.chunk.ClaimedChunk;
 import com.gurennya.twentyoneforts.core.chunk.Relation;
 import com.gurennya.twentyoneforts.server.protection.RelationResolver;
@@ -10,10 +8,7 @@ import com.gurennya.twentyoneforts.server.storage.ChunkClaimStorage;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
@@ -31,26 +26,6 @@ public final class ChunkDebugCommands {
         event.getDispatcher().register(
                 Commands.literal("chunkinfo")
                         .executes(ctx -> info(ctx.getSource()))
-        );
-
-        event.getDispatcher().register(
-                Commands.literal("chunkclaim")
-                        .requires(src -> src.hasPermission(2))
-                        .then(Commands.argument("type", ResourceLocationArgument.id())
-                                .suggests((ctx, builder) -> SharedSuggestionProvider.suggestResource(
-                                        ChunkTypeRegistry.all().stream().map(ChunkType::id)::iterator,
-                                        builder
-                                ))
-                                .executes(ctx -> claim(
-                                        ctx.getSource(),
-                                        ResourceLocationArgument.getId(ctx, "type")
-                                )))
-        );
-
-        event.getDispatcher().register(
-                Commands.literal("chunkunclaim")
-                        .requires(src -> src.hasPermission(2))
-                        .executes(ctx -> unclaim(ctx.getSource()))
         );
 
         event.getDispatcher().register(
@@ -90,41 +65,6 @@ public final class ChunkDebugCommands {
                 perms.build(), perms.destroy(), perms.switchUse(), perms.itemUse(),
                 flags.pvp(), flags.fire(), flags.explosions()
         )), false);
-        return 1;
-    }
-
-    private static int claim(CommandSourceStack source, ResourceLocation typeId) {
-        ServerPlayer player = source.getPlayer();
-        if (player == null) return 0;
-
-        if (typeId.equals(ChunkTypeRegistry.WILDERNESS_ID) || ChunkTypeRegistry.get(typeId) == null) {
-            source.sendFailure(Component.literal("Неизвестный или недопустимый тип чанка: " + typeId));
-            return 0;
-        }
-
-        ServerLevel level = player.serverLevel();
-        long key = ChunkPos.asLong(player.blockPosition().getX() >> 4, player.blockPosition().getZ() >> 4);
-        ClaimedChunk claim = new ClaimedChunk(key, player.getUUID(), typeId, System.currentTimeMillis());
-        ChunkClaimStorage.get(level).putClaim(claim);
-
-        source.sendSuccess(() -> Component.literal("Чанк заклеймлен как " + typeId), false);
-        return 1;
-    }
-
-    private static int unclaim(CommandSourceStack source) {
-        ServerPlayer player = source.getPlayer();
-        if (player == null) return 0;
-
-        ServerLevel level = player.serverLevel();
-        long key = ChunkPos.asLong(player.blockPosition().getX() >> 4, player.blockPosition().getZ() >> 4);
-        ClaimedChunk removed = ChunkClaimStorage.get(level).removeClaim(key);
-
-        if (removed == null) {
-            source.sendFailure(Component.literal("Этот чанк и так wilderness"));
-            return 0;
-        }
-
-        source.sendSuccess(() -> Component.literal("Чанк освобождён (был " + removed.typeId() + ")"), false);
         return 1;
     }
 

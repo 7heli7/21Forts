@@ -59,6 +59,8 @@ public final class TownCommands {
                                                 )))))
                         .then(Commands.literal("disband")
                                 .executes(ctx -> disband(ctx.getSource())))
+                        .then(Commands.literal("unclaim")
+                                .executes(ctx -> unclaim(ctx.getSource())))
         );
     }
 
@@ -176,6 +178,29 @@ public final class TownCommands {
         String name = town.name();
         storage.disbandTown(src.getServer(), town.id());
         src.sendSuccess(() -> Component.literal("Город " + name + " удалён"), false);
+        return 1;
+    }
+
+    private static int unclaim(CommandSourceStack src) {
+        ServerPlayer player = src.getPlayer();
+        if (player == null) return 0;
+
+        Town town = TownStorage.get(src.getServer()).getTownOfPlayer(player.getUUID());
+        if (town == null || !town.isStaff(player.getUUID())) {
+            src.sendFailure(Component.literal("Снимать клейм может только мэр/комэр города"));
+            return 0;
+        }
+
+        ChunkClaimStorage claims = ChunkClaimStorage.get(player.serverLevel());
+        long key = ChunkPos.asLong(player.blockPosition().getX() >> 4, player.blockPosition().getZ() >> 4);
+        ClaimedChunk existing = claims.getClaim(key);
+        if (existing == null || !existing.ownerTownId().equals(town.id())) {
+            src.sendFailure(Component.literal("Этот чанк не принадлежит вашему городу"));
+            return 0;
+        }
+
+        claims.removeClaim(key);
+        src.sendSuccess(() -> Component.literal("Чанк освобождён (город " + town.name() + ")"), false);
         return 1;
     }
 }
