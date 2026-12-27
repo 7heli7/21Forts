@@ -7,6 +7,7 @@ import com.gurennya.twentyoneforts.core.chunk.ClaimedChunk;
 import com.gurennya.twentyoneforts.core.town.Town;
 import com.gurennya.twentyoneforts.server.storage.ChunkClaimStorage;
 import com.gurennya.twentyoneforts.server.storage.TownStorage;
+import com.gurennya.twentyoneforts.server.storage.WarStorage;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.CommandSourceStack;
@@ -22,7 +23,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-@EventBusSubscriber(modid = TwentyOneForts.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = TwentyOneForts.MODID)
 public final class TownCommands {
 
     private TownCommands() {}
@@ -126,6 +127,10 @@ public final class TownCommands {
         Town town = storage.getTownOfPlayer(player.getUUID());
         if (town == null || !town.isStaff(player.getUUID())) {
             src.sendFailure(Component.literal("Приглашать может только мэр/комэр"));
+            return 0;
+        }
+        if (WarStorage.get(src.getServer()).isTownJoinBlocked(target.getUUID(), System.currentTimeMillis())) {
+            src.sendFailure(Component.literal("Игроку временно запрещено вступать в города (48ч после поражения)."));
             return 0;
         }
         if (!storage.addResident(town.id(), target.getUUID())) {

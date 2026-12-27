@@ -33,6 +33,7 @@ import com.gurennya.twentyoneforts.core.chunk.ChunkTypeRegistry;
 import com.gurennya.twentyoneforts.server.protection.RelationResolver;
 import com.gurennya.twentyoneforts.server.town.TownRelationProvider;
 import com.gurennya.twentyoneforts.server.jobs.ServerJobScheduler;
+import com.gurennya.twentyoneforts.server.war.WarEvents;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(TwentyOneForts.MODID)
@@ -73,6 +74,7 @@ public class TwentyOneForts {
         ChunkTypeRegistry.initDefaults();
         RelationResolver.setProvider(new TownRelationProvider());
         ServerJobScheduler.installTownDisbandHook();
+        WarEvents.installCasusBelliHook();
         modEventBus.addListener(this::commonSetup);
 
         // Register the Deferred Register to the mod event bus so blocks get registered

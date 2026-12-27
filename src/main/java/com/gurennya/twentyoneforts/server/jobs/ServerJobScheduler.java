@@ -17,7 +17,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import java.util.List;
 import java.util.UUID;
 
-@EventBusSubscriber(modid = TwentyOneForts.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = TwentyOneForts.MODID)
 public final class ServerJobScheduler {
 
     // Жёсткий бюджет на один тик (TPS-safe): не более 2 мс И не более 25 чанков

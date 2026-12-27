@@ -30,7 +30,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.ExplosionEvent;
 
-@EventBusSubscriber(modid = TwentyOneForts.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = TwentyOneForts.MODID)
 public final class ChunkProtectionEvents {
 
     private ChunkProtectionEvents() {}
@@ -146,6 +146,7 @@ public final class ChunkProtectionEvents {
         if (!(event.getEntity() instanceof Player victim)) return;
         if (!(victim.level() instanceof ServerLevel level)) return;
         if (!(event.getSource().getEntity() instanceof Player attacker)) return;
+        if (com.gurennya.twentyoneforts.server.war.WarEvents.shouldBypassSafePvp(level, attacker, victim)) return;
 
         ClaimedChunk victimClaim = getClaim(level, victim.blockPosition());
         if (victimClaim != null && !victimClaim.type().flags().pvp()) {
