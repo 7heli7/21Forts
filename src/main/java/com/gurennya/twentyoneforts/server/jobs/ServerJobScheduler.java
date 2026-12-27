@@ -3,6 +3,7 @@ package com.gurennya.twentyoneforts.server.jobs;
 import com.gurennya.twentyoneforts.TwentyOneForts;
 import com.gurennya.twentyoneforts.core.chunk.ClaimedChunk;
 import com.gurennya.twentyoneforts.server.storage.ChunkClaimStorage;
+import com.gurennya.twentyoneforts.server.storage.JobQueueStorage;
 import com.gurennya.twentyoneforts.server.storage.TownStorage;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
