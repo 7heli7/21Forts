@@ -29,6 +29,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import com.gurennya.twentyoneforts.core.chunk.ChunkTypeRegistry;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(TwentyOneForts.MODID)
@@ -66,6 +67,7 @@ public class TwentyOneForts {
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public TwentyOneForts(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
+        ChunkTypeRegistry.initDefaults();
         modEventBus.addListener(this::commonSetup);
 
         // Register the Deferred Register to the mod event bus so blocks get registered
